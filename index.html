@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VoxTranslate – Voice & Text Translator</title>
+  <meta name="description" content="Translate text and voice between languages including Tamil, English, Hindi, French, and more." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Tamil:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Animated Background -->
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 5h12M9 3v2m-3.5 9S7 10 9 10s3.5 3 3.5 3M15 5l6 6-6 6M15 11h6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <span class="logo-text">VoxTranslate</span>
+      </div>
+      <div class="header-badge">
+        <span class="pulse-dot"></span>
+        Tamil Supported
+      </div>
+    </div>
+  </header>
+
+  <!-- Main App -->
+  <main class="main">
+    <!-- Hero -->
+    <section class="hero">
+      <h1 class="hero-title">Translate with <span class="gradient-text">Voice & Text</span></h1>
+      <p class="hero-subtitle">Speak or type in any language. Instantly translate to Tamil and 100+ languages.</p>
+    </section>
+
+    <!-- Translator Card -->
+    <div class="translator-card">
+
+      <!-- Language Bar -->
+      <div class="lang-bar">
+        <div class="lang-select-wrap" id="source-lang-wrap">
+          <label class="lang-label">From</label>
+          <div class="custom-select">
+            <select id="source-lang" aria-label="Source language">
+              <option value="auto">Auto Detect</option>
+              <option value="en">English</option>
+              <option value="ta" selected>Tamil (தமிழ்)</option>
+              <option value="hi">Hindi (हिन्दी)</option>
+              <option value="fr">French (Français)</option>
+              <option value="es">Spanish (Español)</option>
+              <option value="de">German (Deutsch)</option>
+              <option value="ar">Arabic (العربية)</option>
+              <option value="zh">Chinese (中文)</option>
+              <option value="ja">Japanese (日本語)</option>
+              <option value="ko">Korean (한국어)</option>
+              <option value="te">Telugu (తెలుగు)</option>
+              <option value="ml">Malayalam (മലയാళം)</option>
+              <option value="kn">Kannada (ಕನ್ನಡ)</option>
+              <option value="bn">Bengali (বাংলা)</option>
+              <option value="ru">Russian (Русский)</option>
+              <option value="pt">Portuguese (Português)</option>
+              <option value="it">Italian (Italiano)</option>
+              <option value="ur">Urdu (اردو)</option>
+            </select>
+            <span class="select-arrow">▾</span>
+          </div>
+        </div>
+
+        <button class="swap-btn" id="swap-btn" aria-label="Swap languages" title="Swap languages">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M7 16V4m0 0L3 8m4-4 4 4M17 8v12m0 0 4-4m-4 4-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <div class="lang-select-wrap" id="target-lang-wrap">
+          <label class="lang-label">To</label>
+          <div class="custom-select">
+            <select id="target-lang" aria-label="Target language">
+              <option value="en" selected>English</option>
+              <option value="ta">Tamil (தமிழ்)</option>
+              <option value="hi">Hindi (हिन्दी)</option>
+              <option value="fr">French (Français)</option>
+              <option value="es">Spanish (Español)</option>
+              <option value="de">German (Deutsch)</option>
+              <option value="ar">Arabic (العربية)</option>
+              <option value="zh">Chinese (中文)</option>
+              <option value="ja">Japanese (日本語)</option>
+              <option value="ko">Korean (한국어)</option>
+              <option value="te">Telugu (తెలుగు)</option>
+              <option value="ml">Malayalam (മലയാളം)</option>
+              <option value="kn">Kannada (ಕನ್ನಡ)</option>
+              <option value="bn">Bengali (বাংলা)</option>
+              <option value="ru">Russian (Русский)</option>
+              <option value="pt">Portuguese (Português)</option>
+              <option value="it">Italian (Italiano)</option>
+              <option value="ur">Urdu (اردو)</option>
+            </select>
+            <span class="select-arrow">▾</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Text Panels -->
+      <div class="panels">
+        <!-- Source Panel -->
+        <div class="panel panel-source">
+          <div class="panel-header">
+            <span class="panel-label" id="source-panel-label">Source Text</span>
+            <div class="panel-actions">
+              <button class="icon-btn" id="clear-btn" title="Clear text" aria-label="Clear source text">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              </button>
+              <button class="icon-btn" id="paste-btn" title="Paste text" aria-label="Paste from clipboard">
+                <svg viewBox="0 0 24 24" fill="none"><rect x="9" y="9" width="13" height="13" rx="2" stroke="currentColor" stroke-width="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="2"/></svg>
+              </button>
+            </div>
+          </div>
+          <textarea
+            id="source-text"
+            class="text-area"
+            placeholder="Type or speak your text here..."
+            maxlength="5000"
+            aria-label="Source text input"
+            rows="6"
+          ></textarea>
+          <div class="panel-footer">
+            <span class="char-count"><span id="char-count">0</span>/5000</span>
+            <div class="panel-footer-actions">
+              <!-- Voice Input Button -->
+              <button class="voice-btn" id="mic-btn" title="Start voice input" aria-label="Start voice input">
+                <div class="mic-icon">
+                  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="9" y="2" width="6" height="12" rx="3" stroke="currentColor" stroke-width="2"/>
+                    <path d="M5 10a7 7 0 0 0 14 0M12 19v3M9 22h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <span class="voice-btn-text">Speak</span>
+              </button>
+              <button class="translate-btn-small" id="translate-btn-src" title="Translate" aria-label="Translate text">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M3 5h12M9 3v2M15 5l6 6-6 6M15 11h6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Translate
+              </button>
+            </div>
+          </div>
+          <!-- Mic Status -->
+          <div class="mic-status" id="mic-status">
+            <div class="mic-wave">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <span id="mic-status-text">Listening...</span>
+            <button class="stop-btn" id="stop-btn">Stop</button>
+          </div>
+        </div>
+
+        <!-- Divider -->
+        <div class="panel-divider">
+          <div class="divider-line"></div>
+          <button class="main-translate-btn" id="main-translate-btn" aria-label="Translate">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M3 5h12M9 3v2m-3.5 9S7 10 9 10s3.5 3 3.5 3M15 5l6 6-6 6M15 11h6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div class="divider-line"></div>
+        </div>
+
+        <!-- Output Panel -->
+        <div class="panel panel-output">
+          <div class="panel-header">
+            <span class="panel-label" id="target-panel-label">Translation</span>
+            <div class="panel-actions">
+              <button class="icon-btn" id="copy-btn" title="Copy translation" aria-label="Copy translation">
+                <svg viewBox="0 0 24 24" fill="none"><rect x="9" y="9" width="13" height="13" rx="2" stroke="currentColor" stroke-width="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="2"/></svg>
+              </button>
+              <button class="icon-btn" id="speak-btn" title="Listen to translation" aria-label="Listen to translation">
+                <svg viewBox="0 0 24 24" fill="none"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="output-area" id="output-area">
+            <div class="output-placeholder">
+              <div class="output-icon">
+                <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M8 16h30M18 10v6M28 28H16M38 16l18 16-18 16" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <p>Translation will appear here</p>
+            </div>
+          </div>
+          <div class="panel-footer">
+            <span class="detected-lang" id="detected-lang"></span>
+            <div class="output-meta" id="output-meta"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Translate Button (mobile) -->
+      <button class="big-translate-btn" id="big-translate-btn" aria-label="Translate">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M3 5h12M9 3v2m-3.5 9S7 10 9 10s3.5 3 3.5 3M15 5l6 6-6 6M15 11h6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Translate
+      </button>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast" role="alert" aria-live="polite"></div>
+
+    <!-- Quick Language Chips -->
+    <div class="quick-langs">
+      <span class="quick-lang-label">Quick select target:</span>
+      <div class="chips" id="chips">
+        <button class="chip active" data-lang="en">🇺🇸 English</button>
+        <button class="chip" data-lang="ta">🇮🇳 Tamil</button>
+        <button class="chip" data-lang="hi">🇮🇳 Hindi</button>
+        <button class="chip" data-lang="fr">🇫🇷 French</button>
+        <button class="chip" data-lang="es">🇪🇸 Spanish</button>
+        <button class="chip" data-lang="ar">🇸🇦 Arabic</button>
+        <button class="chip" data-lang="zh">🇨🇳 Chinese</button>
+        <button class="chip" data-lang="ja">🇯🇵 Japanese</button>
+        <button class="chip" data-lang="de">🇩🇪 German</button>
+        <button class="chip" data-lang="ko">🇰🇷 Korean</button>
+      </div>
+    </div>
+
+    <!-- Features Info -->
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🎤</div>
+        <h3>Voice Input</h3>
+        <p>Speak naturally in your language. Works with Tamil, English, Hindi & more.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔊</div>
+        <h3>Text-to-Speech</h3>
+        <p>Hear the translated text spoken out loud in the target language.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h3>Instant Translation</h3>
+        <p>Powered by Google Translate API — fast, accurate, and free.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📋</div>
+        <h3>Copy & Share</h3>
+        <p>One-click copy of your translation to clipboard.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>VoxTranslate — Powered by Google Translate & Web Speech API</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
